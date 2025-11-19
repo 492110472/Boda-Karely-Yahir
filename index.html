@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Invitación de Boda – Karely & Yahir</title>
+
+<!-- Fuente elegante -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Música -->
+<audio autoplay loop id="bg-music">
+  <source src="https://files.catbox.moe/4w9c5t.mp3" type="audio/mpeg">
+</audio>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: #f5efe6;
+    color: #3a2e22;
+  }
+
+  /* HERO CON FOTO */
+  .hero {
+    width: 100%;
+    height: 75vh;
+    background: url("portada.jpg") top center/cover no-repeat;
+    position: relative;
+    filter: brightness(0.82);
+  }
+
+  /* LOGO KY */
+  .logo-ky {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 68px;
+    font-weight: 600;
+    letter-spacing: 6px;
+    color: white;
+    text-shadow: 0 0 12px rgba(0,0,0,0.4);
+  }
+
+  /* CONTENIDO */
+  .container {
+    max-width: 760px;
+    margin: auto;
+    padding: 35px;
+    text-align: center;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    margin: 0;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-top: 10px;
+    color: #9c7c55;
+  }
+
+  .section-title {
+    margin-top: 40px;
+    font-size: 26px;
+    font-family: 'Playfair Display', serif;
+    color: #9c7c55;
+  }
+
+  /* BOTONES */
+  .btn {
+    background-color: #bfa27a;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 20px;
+    font-weight: 500;
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    background-color: #a98c62;
+  }
+
+  /* CONTADOR */
+  #countdown {
+    font-size: 28px;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #9c7c55;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="logo-ky">KY</div>
+</div>
+
+<!-- ================= CONTENIDO PRINCIPAL ================= -->
+<div class="container">
+
+  <h1>Karely & Yahir</h1>
+  <h2>Nos casamos</h2>
+
+  <p class="section-title">19 de diciembre del 2025</p>
+
+  <!-- Contador -->
+  <div id="countdown"></div>
+
+  <!-- Iglesia -->
+  <p class="section-title">Ceremonia Religiosa</p>
+  <p><strong>Parroquia Santísimo Sacramento</strong></p>
+  <p>4:00 PM</p>
+  <a class="btn" href="https://share.google/C1hdUONasvG6r2Whu" target="_blank">Ver ubicación</a>
+
+  <!-- Salón -->
+  <p class="section-title">Recepción</p>
+  <p><strong>Salón de Fiestas Wimbledon Raquet Club</strong></p>
+  <p>6:30 PM</p>
+  <a class="btn" href="https://www.google.com/search?client=safari&sca_esv=d160e5e212cd680a&hl=es-mx&kgmid=%2Fg%2F1v8j0sw9&q=Sal%C3%B3n%20de%20Fiestas%20Wimbledon%20Raquet%20Club&shndl=30&shem=dimg2&source=sh%2Fx%2Floc%2Fact%2Fm1%2F3&kgs=5aa43ade784a8671" target="_blank">Ver ubicación</a>
+
+  <!-- Mesa de regalos -->
+  <p class="section-title">Mesa de Regalos</p>
+  <p>Liverpool – Evento <strong>51863210</strong></p>
+  <a class="btn" href="https://www.liverpool.com.mx/tienda/giftregistry/giftRegistryDetail.jsp?eventNo=51863210" target="_blank">Abrir mesa de regalos</a>
+
+  <!-- Confirmación -->
+  <p class="section-title">Confirmar Asistencia</p>
+  <p>¡Será un honor contar contigo!</p>
+  <a class="btn" href="https://wa.me/528335162327?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20boda%20de%20Karely%20y%20Yahir" target="_blank">
+    Confirmar por WhatsApp
+  </a>
+
+</div>
+
+<!-- ================= SCRIPT CONTADOR ================= -->
+<script>
+  const targetDate = new Date("December 19, 2025 00:00:00").getTime();
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+    document.getElementById("countdown").innerHTML =
+      `${days} días • ${hours} hrs • ${minutes} mins`;
+  }, 1000);
+</script>
+
+</body>
+</html>
